@@ -1,4 +1,4 @@
 interface:
   display_name: "Word 文档排版"
   short_description: "先校验，再按模板定向修复 Word 排版"
-  default_prompt: "Use $word-document-skill only for Word formatting. Run scripts/run_skill.py. It validates first and applies only targeted repairs. Preserve substantive content and existing portrait/landscape section orientation. If the bounded repair loop stops with validator codes, report them instead of inventing another formatting procedure."
+  default_prompt: "Use $word-document-skill only for Word formatting. Run scripts/run_skill.py. It validates first and applies only targeted repairs. Use 公文标题 for the document main title, outside the body outline; body headings start at Heading 1 / 一级标题. Do not automatically relevel ambiguous existing headings. Preserve substantive content and existing portrait/landscape section orientation. If the bounded repair loop stops with validator codes, report them instead of inventing another formatting procedure."

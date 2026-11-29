@@ -86,7 +86,6 @@
   },
   "title_spacing": {
     "main_title_styles": [
-      "heading 1",
       "公文标题"
     ],
     "required_empty_paragraphs": 1,

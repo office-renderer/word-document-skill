@@ -39,6 +39,7 @@ Use `--strict` only for final structural QA or troubleshooting. PDF rendering is
 ## Required safeguards
 
 - Preserve substantive content.
+- Use `公文标题` for the document main title; never use `heading 1` / `一级标题` for it. The main title is outside the body outline. Body heading levels 1–4 use `heading 1`–`heading 4` or `一级标题`–`四级标题`, respectively; do not shift body headings down a level. Preserve existing heading structure when the title role is ambiguous; do not automatically promote or demote headings.
 - The first main-title paragraph must be followed by exactly one real empty paragraph; repeated runs must not add more.
 - Preserve existing portrait/landscape section orientation; apply template page geometry within each orientation.
 - Size tables against the usable width of the section that actually contains them.

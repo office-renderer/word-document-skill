@@ -35,7 +35,8 @@ class WordSkillRegressionTests(unittest.TestCase):
         target = Document()
         format_docx.sync_template_styles(target, template, self.rules)
 
-        title_style = self.rules["title_spacing"]["main_title_styles"][0]
+        self.assertEqual(self.rules["title_spacing"]["main_title_styles"], ["公文标题"])
+        title_style = "公文标题"
         title = target.add_paragraph("测试主标题")
         title.style = target.styles[title_style]
         target.add_paragraph("")
@@ -66,6 +67,32 @@ class WordSkillRegressionTests(unittest.TestCase):
                     validate_docx.title_spacing_issues(
                         document, by_name, self.rules
                     ),
+                    [],
+                )
+            finally:
+                pkg.close()
+
+    def test_body_headings_are_not_treated_as_main_title(self):
+        template = Document(self.template_path)
+        target = Document()
+        format_docx.sync_template_styles(target, template, self.rules)
+        target.add_paragraph("一、总体情况", style="Heading 1")
+        target.add_paragraph("正文内容")
+        target.add_paragraph("二、后续安排", style="一级标题")
+        target.add_paragraph("正文内容")
+        before = [(p.text, p.style.name) for p in target.paragraphs]
+        self.assertIsNone(format_docx.find_main_title_paragraph(target, self.rules))
+        format_docx.normalize_main_title_spacing(target, template, self.rules)
+        format_docx.normalize_main_title_spacing(target, template, self.rules)
+        self.assertEqual([(p.text, p.style.name) for p in target.paragraphs], before)
+        with tempfile.TemporaryDirectory() as tmp:
+            target_path = Path(tmp) / "body-headings.docx"
+            target.save(target_path)
+            pkg = validate_docx.Package(target_path)
+            try:
+                _, by_name = validate_docx.style_catalog(pkg.xml("word/styles.xml"))
+                self.assertEqual(
+                    validate_docx.title_spacing_issues(pkg.xml("word/document.xml"), by_name, self.rules),
                     [],
                 )
             finally:
